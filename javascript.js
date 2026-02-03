@@ -3,6 +3,14 @@ const gridButton = document.querySelector(".createGrid");
 gridButton.textContent = "Generate Grid";
 const resetButton = document.querySelector(".resetGrid");
 resetButton.textContent = "Reset Grid";
+gridButton.addEventListener("click", (event) =>
+  promptMultiplayer(
+    prompt(
+      "How many grid do you want? Example: type 16 for 16x16 grid. 100 is a maximum value.",
+      0,
+    ),
+  ),
+);
 
 let gridValue = 0;
 
@@ -24,16 +32,7 @@ function createGrid(value) {
 }
 
 function promptMultiplayer(value) {
-  return (gridValue *= value);
+  gridValue = value * value;
+  createGrid(gridValue);
+  console.log(gridValue);
 }
-
-gridButton.addEventListener("click", (event) =>
-  promptMultiplayer(
-    prompt(
-      "How many grid do you want? Example: type 16 for 16x16 grid. 100 is a maximum value.",
-      0,
-    ),
-  ),
-);
-
-createGrid(gridValue);
