@@ -50,7 +50,6 @@ function promptValidation(value) {
   }
   return value;
 }
-
 function promptMultiplayer(value) {
   container.style.setProperty("--cells-per-row", value);
   gridValue = value * value;
