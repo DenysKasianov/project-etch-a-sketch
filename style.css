@@ -16,6 +16,13 @@ body {
   margin-right: 3rem;
 }
 
+.cell {
+  flex: 0 0 calc(100% / var(--cells-per-row));
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 1px solid black;
+}
+
 .container {
   width: 600px;
   height: 600px;

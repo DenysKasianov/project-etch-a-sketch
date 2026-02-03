@@ -18,11 +18,12 @@ function createGrid(value) {
   for (i = 0; i < value; i++) {
     const gridElement = document.createElement("div");
     gridElement.classList.add("gridElement");
-    gridElement.style.border = "1px";
-    gridElement.style.borderColor = "black";
-    gridElement.style.borderStyle = "solid";
-    gridElement.style.width = "35.5px";
-    gridElement.style.height = "35.5px";
+    gridElement.classList.add("cell");
+    // gridElement.style.border = "1px";
+    // gridElement.style.borderColor = "black";
+    // gridElement.style.borderStyle = "solid";
+    // gridElement.style.width = "35.5px";
+    // gridElement.style.height = "35.5px";
     container.appendChild(gridElement);
     gridElement.addEventListener(
       "mouseover",
@@ -32,7 +33,7 @@ function createGrid(value) {
 }
 
 function promptMultiplayer(value) {
+  container.style.setProperty("--cells-per-row", value);
   gridValue = value * value;
   createGrid(gridValue);
-  console.log(gridValue);
 }
