@@ -9,6 +9,7 @@ gridButton.addEventListener("click", (event) =>
 resetButton.addEventListener("click", (event) => resetGrid());
 
 let gridValue = 0;
+const rgbArray = [1, 2, 3];
 
 function createGrid(value) {
   for (let i = 0; i < value; i++) {
@@ -18,7 +19,7 @@ function createGrid(value) {
     container.appendChild(gridElement);
     gridElement.addEventListener(
       "mouseenter",
-      (event) => (gridElement.style.backgroundColor = "red"),
+      (event) => (gridElement.style.backgroundColor = rgbRandomizer()),
     );
   }
 }
@@ -53,13 +54,30 @@ function promptValidation(value) {
 function promptMultiplayer(value) {
   container.style.setProperty("--cells-per-row", value);
   gridValue = value * value;
-  resetGrid();
+  deleteGrid();
   createGrid(gridValue);
 }
 
 function resetGrid() {
   const element = document.querySelectorAll(".gridElement");
   element.forEach((element) => {
+    element.style.removeProperty("background-color");
+  });
+}
+
+function deleteGrid() {
+  const element = document.querySelectorAll(".gridElement");
+  element.forEach((element) => {
     element.remove();
   });
+}
+
+function rgbRandomizer() {
+  for (let i = 0; i < 3; i++) {
+    rgbArray[i] = Math.floor(Math.random() * 100 + 156);
+  }
+  let r = rgbArray[0];
+  let g = rgbArray[1];
+  let b = rgbArray[2];
+  return "rgb(" + r + ", " + g + ", " + b + ")";
 }
