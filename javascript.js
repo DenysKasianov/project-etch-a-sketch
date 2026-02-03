@@ -6,6 +6,7 @@ resetButton.textContent = "Reset Grid";
 gridButton.addEventListener("click", (event) =>
   promptMultiplayer(promptValidation()),
 );
+resetButton.addEventListener("click", (event) => resetGrid());
 
 let gridValue = 0;
 
@@ -53,4 +54,11 @@ function promptMultiplayer(value) {
   container.style.setProperty("--cells-per-row", value);
   gridValue = value * value;
   createGrid(gridValue);
+}
+
+function resetGrid() {
+  element = document.querySelectorAll(".gridElement");
+  element.forEach((element) => {
+    element.remove();
+  });
 }
