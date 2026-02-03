@@ -1,4 +1,4 @@
-const container = document.querySelector("div");
+const container = document.querySelector(".container");
 const gridButton = document.querySelector(".createGrid");
 gridButton.textContent = "Generate Grid";
 const resetButton = document.querySelector(".resetGrid");
@@ -11,13 +11,13 @@ resetButton.addEventListener("click", (event) => resetGrid());
 let gridValue = 0;
 
 function createGrid(value) {
-  for (i = 0; i < value; i++) {
+  for (let i = 0; i < value; i++) {
     const gridElement = document.createElement("div");
     gridElement.classList.add("gridElement");
     gridElement.classList.add("cell");
     container.appendChild(gridElement);
     gridElement.addEventListener(
-      "mouseover",
+      "mouseenter",
       (event) => (gridElement.style.backgroundColor = "red"),
     );
   }
@@ -53,11 +53,12 @@ function promptValidation(value) {
 function promptMultiplayer(value) {
   container.style.setProperty("--cells-per-row", value);
   gridValue = value * value;
+  resetGrid();
   createGrid(gridValue);
 }
 
 function resetGrid() {
-  element = document.querySelectorAll(".gridElement");
+  const element = document.querySelectorAll(".gridElement");
   element.forEach((element) => {
     element.remove();
   });
