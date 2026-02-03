@@ -4,12 +4,7 @@ gridButton.textContent = "Generate Grid";
 const resetButton = document.querySelector(".resetGrid");
 resetButton.textContent = "Reset Grid";
 gridButton.addEventListener("click", (event) =>
-  promptMultiplayer(
-    prompt(
-      "How many grid do you want? Example: type 16 for 16x16 grid. 100 is a maximum value.",
-      0,
-    ),
-  ),
+  promptMultiplayer(promptValidation()),
 );
 
 let gridValue = 0;
@@ -19,17 +14,39 @@ function createGrid(value) {
     const gridElement = document.createElement("div");
     gridElement.classList.add("gridElement");
     gridElement.classList.add("cell");
-    // gridElement.style.border = "1px";
-    // gridElement.style.borderColor = "black";
-    // gridElement.style.borderStyle = "solid";
-    // gridElement.style.width = "35.5px";
-    // gridElement.style.height = "35.5px";
     container.appendChild(gridElement);
     gridElement.addEventListener(
       "mouseover",
       (event) => (gridElement.style.backgroundColor = "red"),
     );
   }
+}
+
+function promptValidation(value) {
+  value = parseInt(
+    prompt(
+      "How many grid do you want? Example: type 16 for 16x16 grid. 100 is a maximum value.",
+      0,
+    ),
+    10,
+  );
+  while (true) {
+    if (value <= 0 || value > 100) {
+      value = parseInt(
+        prompt("Please enter the value between 1 and 100!", 0),
+        10,
+      );
+    } else if (Number.isNaN(value)) {
+      value = parseInt(
+        prompt(
+          "Words is not accepted! Please enter the value between 1 and 100!",
+          0,
+        ),
+        10,
+      );
+    } else break;
+  }
+  return value;
 }
 
 function promptMultiplayer(value) {
